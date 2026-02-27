@@ -18,7 +18,7 @@ export function StatusCard({
     children,
 }: StatusCardProps) {
     return (
-        <div className={`flex items-center justify-center min-h-[400px] $ {className}`}
+        <div className={`flex items-center justify-center min-h-100 $ {className}`}
         >
             <div className="text-center space-y-4 max-w-md w-full mc-4">
                 {children}

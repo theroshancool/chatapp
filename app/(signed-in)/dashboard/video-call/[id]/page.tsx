@@ -20,7 +20,7 @@ function VideoCall() {
 
     const {useCallCallingState, useParticipants } = useCallStateHooks();
     const callingState = useCallCallingState();
-    const Participants = useParticipants();
+    const participants = useParticipants();
     const router = useRouter();
     const [copied, setCopied] = useState(false);
     const {setOpen} = useSidebar();
@@ -41,12 +41,12 @@ function VideoCall() {
         }
     };
 
-    if (callingState === callingState.JOINING) {
+    if (callingState === CallingState.JOINING) {
         return (
             <StatusCard
               title="Joining call.."
               description="Please wait while we connect you to the call."
-              className="bg-gray=50 rounded-lg"
+              className="bg-gray-50 rounded-lg"
             >
                 <InlineSpinner size="lg" />
 
@@ -54,7 +54,7 @@ function VideoCall() {
         )
     }
 
-    if (callingState === callingState.RECONNECTING) {
+    if (callingState === CallingState.RECONNECTING) {
         return (
             <StatusCard
               title="Reconnecting..."
@@ -80,8 +80,8 @@ function VideoCall() {
 
         </div>
 
-        {Participants.length === 1 && (
-            <div className="absolute insert-0 flex items-center justify-center bg-black/50 backdrop-blur-sm">
+        {participants.length === 1 && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/50 backdrop-blur-sm">
                 <div className="bg-white rounded-2xl p-8 max-w-lg w-full mx-4 shadow-2xl">
                     <div className="text-center space-y-6">
                         <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center me-auto">
@@ -103,7 +103,7 @@ function VideoCall() {
                                 </div>
                                 <button 
                                   onClick={copyToClipboard}
-                                  className="flex item-center gab-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-4 py-2 rounded-lg transition-colors duration-200 focus: outline-none focus:ring-2 focus:ring-blue-500 focus:offset-2 whitespace-nowrap"
+                                  className="flex items-center gab-2 bg-blue-600 hover:bg-blue-700 text-white px-4 py-4 py-2 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-offset-2 focus:ring-blue-500 focus:offset-2 whitespace-nowrap"
                                 >
                                     {copied ? (
                                         <>

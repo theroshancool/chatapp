@@ -76,7 +76,7 @@ export function NewChatDialog({ children }: { children: React.ReactNode }) {
         <Dialog open={open} onOpenChange={handleOpenChange}>
             <DialogTrigger asChild>{children}</DialogTrigger>
 
-            <DialogContent className="sm:max-w-[500px] max-h-[80vh] overflow-y-auto">
+            <DialogContent className="sm:max-w-125 max-h-[80vh] overflow-y-auto">
                 <DialogHeader>
                     <DialogTitle>Start new chat</DialogTitle>
                     <DialogDescription>
@@ -93,7 +93,7 @@ export function NewChatDialog({ children }: { children: React.ReactNode }) {
                             <h4 className="text-sm font-medium text-foreground">
                                 Selected Users ({selectedUsers.length})
                             </h4>
-                            <div className="space-y-2 max-h-[200px] overflow-y-auto">
+                            <div className="space-y-2 max-h-50 overflow-y-auto">
                                 {selectedUsers.map((user) => (
                                     <div key={user._id}
                                     className="flex items-center justify-between p-2 bg-muted/50 border border-border rounded-lg"
