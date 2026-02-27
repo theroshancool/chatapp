@@ -1,0 +1,27 @@
+import { useState } from "react";
+import { useQuery } from "convex/react";
+import { api } from "../convex/_generated/api";
+import { useDebounce } from "./useDebounce";
+import { Doc } from "@/convex/_generated/dataModel";
+
+export function useUserSearch() {
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  const debouncedSearchTerm = useDebounce(searchTerm, 300);
+
+  const searchResults = useQuery(
+    api.users.searchUsers,
+    debouncedSearchTerm.trim()
+      ? { searchTerm: debouncedSearchTerm }
+      : "skip"
+  );
+
+  return {
+    searchTerm,
+    setSearchTerm,
+    searchResult: (searchResults ?? []) as Doc<"users">[],
+    isLoading:
+      searchResults === undefined &&
+      debouncedSearchTerm.trim() !== "",
+  };
+}
