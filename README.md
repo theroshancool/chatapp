@@ -1,36 +1,169 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 Real-Time Chat & Video Platform
 
-## Getting Started
+Live Demo: https://chatapp-lac-rho.vercel.app/
 
-First, run the development server:
+A modern full-stack real-time messaging and HD video calling application built using Next.js 15, Convex, Clerk, and Stream.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+This project demonstrates real-time data synchronization, secure authentication, group messaging, and WebRTC-powered video calls using a production-grade architecture.
+ 
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🏗️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Frontend
+- Next.js 15 (App Router)
+- React + TypeScript
+- TailwindCSS
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Backend / Infrastructure
+- Convex (Real-time database with reactive queries)
+- Clerk (Authentication & session management)
+- Stream Chat (Messaging infrastructure)
+- Stream Video (WebRTC video calls)
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## ✨ Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 🔐 User Authentication (Sign up / Sign in / Profile)
+- 💬 Real-time 1:1 Messaging
+- 👥 Group Chats
+- 📹 HD Video Calling
+- 🖥️ Screen Sharing Support
+- 🔎 User Search
+- ⚡ Instant UI Updates (Reactive Queries)
+- 📱 Fully Responsive Design
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🧠 Architecture Overview
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### High-Level Flow
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+User → Next.js Client → Server Actions → Convex → Stream → Real-Time Sync
+
+### Core Layers
+
+1. Client Layer (Next.js App Router)
+2. Authentication Layer (Clerk)
+3. Application Layer (Server Actions)
+4. Real-Time Database (Convex)
+5. Communication Infrastructure (Stream Chat & Video)
+
+---
+
+## 🔄 Real-Time Messaging Flow
+
+1. User sends message
+2. Convex mutation writes to DB
+3. Reactive query detects change
+4. UI updates instantly via subscription
+
+No polling. No refresh.
+
+---
+
+## 📹 Video Call Flow
+
+1. User clicks "Start Call"
+2. Server Action generates Stream token
+3. Stream validates token
+4. WebRTC connection established
+5. Encrypted audio/video stream begins
+
+---
+
+## 🗄️ Database Schema (Convex)
+
+### Collections
+
+- users
+- conversations
+- messages
+- groupMembers
+- videoCalls
+
+### Relationships
+
+- User → Many Conversations
+- Conversation → Many Messages
+- Conversation → Many Members
+
+---
+
+## 🔐 Security
+
+- Clerk-based session authentication
+- Route protection via middleware
+- Token-based video call authorization
+- Server-side validation using Server Actions
+
+---
+
+## 📂 Folder Structure
+
+---
+
+## ⚙️ Environment Variables
+
+Create a `.env.local` file:
+
+
+---
+
+## 🚀 Getting Started
+
+### 1️⃣ Install dependencies
+
+
+### 2️⃣ Run Convex
+
+
+### 3️⃣ Run Next.js
+
+
+App will run at:3000
+
+
+                        ┌─────────────────────────────┐
+                        │        Client Layer          │
+                        │-----------------------------│
+                        │  Next.js 15 (App Router)     │
+                        │  React + TypeScript          │
+                        │  TailwindCSS UI              │
+                        └───────────────┬─────────────┘
+                                        │
+                                        ▼
+                        ┌─────────────────────────────┐
+                        │     Authentication Layer     │
+                        │-----------------------------│
+                        │  Clerk                       │
+                        │  - User Management           │
+                        │  - Session Handling          │
+                        │  - JWT Validation            │
+                        └───────────────┬─────────────┘
+                                        │
+                                        ▼
+        ┌────────────────────────────────────────────────────┐
+        │              Application Layer                      │
+        │----------------------------------------------------│
+        │  Server Actions                                    │
+        │  API Logic                                         │
+        │  Stream Token Generation                           │
+        └───────────────┬─────────────────────┬──────────────┘
+                        │                     │
+                        ▼                     ▼
+        ┌────────────────────────┐   ┌─────────────────────────┐
+        │   Convex Backend        │   │  Stream Infrastructure   │
+        │------------------------│   │-------------------------│
+        │  Real-time Database     │   │  Stream Chat SDK        │
+        │  Reactive Queries       │   │  Stream Video SDK       │
+        │  Mutations              │   │  WebRTC Signaling       │
+        └───────────────┬────────┘   └───────────────┬─────────┘
+                        │                            │
+                        ▼                            ▼
+               Database Collections           Media Layer
+               - users                        - Audio
+               - conversations                - Video
+               - messages                     - Screen Share
+               - groupMembers
