@@ -29,7 +29,7 @@ function UserSearch({
   (u) => u.userId !== user?.id
 ) ?? [];
 
-  const handleSelectUser = (user: (typeof SearchResults)[0]) => {
+  const handleSelectUser = (user: Doc<"users">) => {
     onSelectUser?.(user);
     setSearchTerm("");
   };
@@ -70,7 +70,7 @@ function UserSearch({
           {isLoading ? (
             <div className="p-4 text-center text-muted-foreground">
               <div className="flex items-center justify-center space-x-2">
-                <InlineSpinner size="sm" />
+                <InlineSpinner className="w-4 h-4" />
                 <span>Searching...</span>
               </div>
             </div>
