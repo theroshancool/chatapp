@@ -139,7 +139,7 @@ function Layout({ children }: { children: React.ReactNode}) {
               description="Setting up video call cennection..."
               className="min-h-screen bg-blue-50"
             >
-                <InlineSpinner size="lg" />
+                <InlineSpinner size={32} />
 
             </StatusCard>
         )

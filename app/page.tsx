@@ -32,7 +32,7 @@ export default function Home() {
           {/* <div className="flex flex-col sm:flex-row justify-center items-center gap-4 pt-6">
       <SignedOut>
         <SignInButton mode="modal">
-          <Button size="lg" className="text-lg px-8 py-6 h-auto">
+          <Button size={32} className="text-lg px-8 py-6 h-auto">
             Start Chatting
           </Button>
         </SignInButton>

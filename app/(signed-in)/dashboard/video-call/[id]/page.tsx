@@ -48,7 +48,7 @@ function VideoCall() {
               description="Please wait while we connect you to the call."
               className="bg-gray-50 rounded-lg"
             >
-                <InlineSpinner size="lg" />
+                <InlineSpinner size={32} />
 
             </StatusCard>
         )
